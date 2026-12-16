@@ -89,7 +89,7 @@ def run(
                         ' {"name": "' + names_fnc + '", "parameters": {"'
                         + p_name + '": '
                     )
-                    # string value starts with a quote: we write it ourselves
+                    # we have to open first quotes bc it's will stop llm
                     if p_info.get("type") not in ("number",
                                                   "integer", "boolean"):
                         json_text += '"'
@@ -114,7 +114,6 @@ def run(
                 results.append(answer)
 
     return results
-
 
 
 if __name__ == "__main__":

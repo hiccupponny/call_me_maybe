@@ -243,11 +243,6 @@ results are written with `json.dump`, they are escaped exactly once.
 
 ## Performance analysis
 
-| Set | Function choice | Full call correct | Time (school PC, CPU) |
-|---|---|---|---|
-| public (`data/input`, 11 questions) | 11/11 | 9/11 | ~2-3 min |
-| private (moulinette, 11 questions) | 11/11 | 11/11 | 2 min 46 s |
-
 - **Reliability**: the output is always valid JSON: the structure is
   written by the program, values are constrained by type.
 - **Speed**: one model call per generated token; the model re-reads the

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" width="900" height="420" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <style>
+    .bg { fill: #0d1117; }
+    .card { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+    .title { fill: #e6edf3; font-size: 20px; font-weight: 700; }
+    .sub { fill: #8b949e; font-size: 13px; }
+    .tok { fill: #e6edf3; font-size: 15px; }
+    .score { fill: #8b949e; font-size: 13px; }
+    .step { font-size: 13px; font-weight: 700; }
+    .out { font-size: 18px; }
+  </style>
+
+  <rect class="bg" width="900" height="420" rx="14"/>
+
+  <!-- title -->
+  <text class="title" x="32" y="44">constrained decoding</text>
+  <text class="sub" x="32" y="66">the model scores every token, the mask removes what cannot be valid, the best allowed one wins</text>
+
+  <!-- steps -->
+  <text class="step" fill="#60a5fa" x="32" y="104">① model scores<animate attributeName="fill" values="#60a5fa;#60a5fa;#484f58;#484f58" keyTimes="0;0.22;0.24;1" dur="10s" repeatCount="indefinite"/></text>
+  <text class="sub" x="160" y="104">→</text>
+  <text class="step" fill="#484f58" x="186" y="104">② mask: forbidden = -inf<animate attributeName="fill" values="#484f58;#484f58;#f87171;#f87171;#484f58;#484f58" keyTimes="0;0.22;0.24;0.44;0.46;1" dur="10s" repeatCount="indefinite"/></text>
+  <text class="sub" x="392" y="104">→</text>
+  <text class="step" fill="#484f58" x="418" y="104">③ pick the best<animate attributeName="fill" values="#484f58;#484f58;#34d399;#34d399" keyTimes="0;0.44;0.46;1" dur="10s" repeatCount="indefinite"/></text>
+
+  <!-- scores card -->
+  <rect class="card" x="24" y="122" width="560" height="196" rx="10"/>
+
+  <!-- row 1: " 5" forbidden -->
+  <text class="tok" x="44" y="157">" 5"</text>
+  <rect x="150" y="143" width="0" height="20" rx="4" fill="#6e7681"><animate attributeName="width" values="0;300;300;300;0;0" keyTimes="0;0.15;0.24;0.32;0.40;1" dur="10s" repeatCount="indefinite"/><animate attributeName="fill" values="#6e7681;#6e7681;#f87171;#f87171" keyTimes="0;0.24;0.28;1" dur="10s" repeatCount="indefinite"/></rect>
+  <text class="score" opacity="0" x="462" y="158">33.1<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.12;0.16;0.34;0.38;1" dur="10s" repeatCount="indefinite"/></text>
+  <text fill="#f87171" font-size="13" font-weight="700" opacity="0" x="150" y="158">-inf<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.37;0.41;1" dur="10s" repeatCount="indefinite"/></text>
+
+  <!-- row 2: " The" forbidden -->
+  <text class="tok" x="44" y="199">" The"</text>
+  <rect x="150" y="185" width="0" height="20" rx="4" fill="#6e7681"><animate attributeName="width" values="0;186;186;186;0;0" keyTimes="0;0.15;0.24;0.32;0.40;1" dur="10s" repeatCount="indefinite"/><animate attributeName="fill" values="#6e7681;#6e7681;#f87171;#f87171" keyTimes="0;0.24;0.28;1" dur="10s" repeatCount="indefinite"/></rect>
+  <text class="score" opacity="0" x="348" y="200">20.5<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.12;0.16;0.34;0.38;1" dur="10s" repeatCount="indefinite"/></text>
+  <text fill="#f87171" font-size="13" font-weight="700" opacity="0" x="150" y="200">-inf<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.37;0.41;1" dur="10s" repeatCount="indefinite"/></text>
+
+  <!-- row 3: "fn" allowed, winner -->
+  <rect opacity="0" x="34" y="221" width="540" height="32" rx="6" fill="#34d399" fill-opacity="0.12" stroke="#34d399" stroke-width="1.5"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.42;0.47;1" dur="10s" repeatCount="indefinite"/></rect>
+  <text class="tok" x="44" y="241">"fn"</text>
+  <rect x="150" y="227" width="109" height="20" rx="4" fill="#34d399"><animate attributeName="width" values="0;109;109" keyTimes="0;0.15;1" dur="10s" repeatCount="indefinite"/></rect>
+  <text class="score" x="271" y="242">12.0</text>
+  <text opacity="0" x="480" y="242" fill="#34d399" font-size="13" font-weight="700">◀ winner<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.42;0.47;1" dur="10s" repeatCount="indefinite"/></text>
+
+  <!-- row 4: "f" allowed -->
+  <text class="tok" x="44" y="283">"f"</text>
+  <rect x="150" y="269" width="39" height="20" rx="4" fill="#60a5fa"><animate attributeName="width" values="0;39;39" keyTimes="0;0.15;1" dur="10s" repeatCount="indefinite"/></rect>
+  <text class="score" x="201" y="284">4.3</text>
+
+  <text class="sub" x="44" y="308">151 936 scores in total, one per token in the vocabulary</text>
+
+  <!-- names card -->
+  <rect class="card" x="604" y="122" width="272" height="196" rx="10"/>
+  <text class="sub" x="622" y="148">allowed = prefixes of</text>
+  <text class="sub" x="622" y="166">the function names:</text>
+  <text class="tok" x="622" y="198" fill="#a78bfa">fn_add_numbers</text>
+  <text class="tok" x="622" y="222" fill="#a78bfa">fn_greet</text>
+  <text class="tok" x="622" y="246" fill="#a78bfa">fn_reverse_string</text>
+  <text class="tok" x="622" y="270" fill="#a78bfa">fn_get_square_root</text>
+  <text class="sub" x="622" y="296">…</text>
+
+  <!-- output card -->
+  <rect class="card" x="24" y="338" width="852" height="58" rx="10"/>
+  <text class="sub" x="44" y="372">output</text>
+  <text class="out" x="120" y="374">
+    <tspan fill="#8b949e">{"name": "</tspan><tspan fill="#34d399" opacity="0">fn<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.51;1" dur="10s" repeatCount="indefinite"/></tspan><tspan fill="#34d399" opacity="0">_add<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.65;0.66;1" dur="10s" repeatCount="indefinite"/></tspan><tspan fill="#34d399" opacity="0">_numbers<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8;0.81;1" dur="10s" repeatCount="indefinite"/></tspan><tspan fill="#8b949e" opacity="0">", "parameters": {…}}<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.9;0.91;1" dur="10s" repeatCount="indefinite"/></tspan><tspan fill="#fbbf24">▌<animate attributeName="opacity" values="1;0" dur="1s" calcMode="discrete" repeatCount="indefinite"/></tspan>
+  </text>
+</svg>
